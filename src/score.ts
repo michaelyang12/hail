@@ -15,6 +15,11 @@ function levenshtein(a: string, b: string): number {
 
 const isNumeric = (t: string) => /^\d+$/.test(t);
 
+// Words in so many names that matching one says nothing about which stop is meant.
+// A match must rest on at least one other word, or "first av" lands on "Atlantic Av",
+// unless it covers the whole name, as for "Avenue N" or "Junction Blvd".
+const GENERIC = new Set(["st", "sts", "av", "sq", "pl", "blvd", "pkwy", "rd", "hts", "jct", "ctr", "n", "s", "e", "w", "and"]);
+
 // Numbers must match exactly so "14" never lands on "145 St". With `near`, a
 // street a block or two away scores low but nonzero: bus stops alternate streets
 // by direction, so "23" should still find "E 22 St" when that's all there is.
@@ -26,6 +31,8 @@ function tokenScore(q: string, s: string, near: boolean): number {
   }
   if (isNumeric(q) || isNumeric(s)) return 0;
   if (q.length >= 2 && s.startsWith(q)) return 0.85;
+  // The name abbreviates what the rider typed in full ("Wash Sq" for "washington sq").
+  if (s.length >= 4 && q.startsWith(s)) return 0.75;
   const maxEdits = q.length >= 7 ? 2 : q.length >= 4 ? 1 : 0;
   if (maxEdits && levenshtein(q, s) <= maxEdits) return 0.7;
   return 0;
@@ -37,6 +44,7 @@ export function score(query: string[], station: string[], near = false): number 
   if (query.length === 0 || station.length === 0) return 0;
   const used = new Set<number>();
   let sum = 0;
+  let specific = false;
   for (const q of query) {
     let best = 0;
     let bestIdx = -1;
@@ -46,7 +54,9 @@ export function score(query: string[], station: string[], near = false): number 
     });
     sum += best;
     if (bestIdx >= 0) used.add(bestIdx);
+    if (best > 0 && !GENERIC.has(q)) specific = true;
   }
+  if (!specific && used.size < station.length) return 0;
   return 0.8 * (sum / query.length) + 0.2 * (used.size / station.length);
 }
 

@@ -17,6 +17,17 @@ const cases: [line: string, stop: string, expected: string][] = [
   ["L", "14", "L03"],
   ["E", "queens plaza", "G21"],
   ["A", "168", "A09"],
+  ["L", "first ave", "L06"],
+  ["L", "third av", "L05"],
+  ["F", "second avenue", "F14"],
+  ["D", "west fourth", "D20"],
+  ["A", "w4", "A32"],
+  ["A", "washington sq", "A32"],
+  ["B", "barclays center", "D24"],
+  ["E", "wtc", "E01"],
+  ["1", "wtc", "138"],
+  ["F", "avenue n", "F33"],
+  ["7", "junction blvd", "707"],
 ];
 
 for (const [line, stop, expected] of cases) {
@@ -27,6 +38,11 @@ for (const [line, stop, expected] of cases) {
 
 test("no match returns null", () => {
   expect(findStop("A", "qwerty zzz")).toBeNull();
+});
+
+test("generic words alone don't make a match", () => {
+  expect(findStop("L", "nowhere av")).toBeNull();
+  expect(score(["w", "st"], ["w", "4", "st"])).toBe(0);
 });
 
 test("numbers never prefix-match", () => {

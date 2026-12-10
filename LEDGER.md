@@ -2,12 +2,12 @@
 
 Current state of hail. Update this in the same PR as any feature change. It records what is true now, not a changelog; `git log` has the history.
 
-_Last updated: 2026-09-29_
+_Last updated: 2026-12-10_
 
 ## Working
 
 - Query grammar `LINE [DIR] STOP`. Directions: up/down/n/s/north/south/nb/sb, or a borough word matched against the station's own direction labels. `SI` maps to `SIR`.
-- Fuzzy stop matching: aliases (street→st, avenue→av…), ordinals stripped, numbers must match exactly, prefix and edit-distance scoring. Close ties are listed as "also:" links.
+- Fuzzy stop matching: aliases on both sides (street→st, center→ctr, wtc→world trade ctr…), ordinals stripped and spelled-out ones read ("second ave", "west fourth"), numbers must match exactly, prefix (either way: "washington" finds "Wash Sq"), and edit-distance scoring. Generic words (st, av, sq…) alone never make a match unless they are the whole name ("Avenue N"). Close ties are listed as "also:" links.
 - All subway lines, including express variants (6X, 7X, FX), the three S shuttles, and SIR.
 - Next 2 arrivals per direction, one row per direction. Sub-30s shows "now". At terminals the "Last Stop" side is hidden unless asked for explicitly. An empty direction says either "no X trains running" (no trip of the line in that direction in the feed) or "no X trains coming here" (trips running but none due at this stop: skipped or just passed; the feed alone can't tell which).
 - Per-train route bullets appear only when routes differ within an answer (6 vs 6X express). Bus directions lead with the headsign; the compass arrow trails. Buses show minutes only, like trains; buses with no prediction yet are left out. The bus header names the stop; when the two directions stop at different corners, it names their shared street and each direction lists its corner.
