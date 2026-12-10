@@ -7,6 +7,7 @@
 
   const form = document.querySelector("form");
   const input = form.q;
+  const main = document.querySelector("main");
   const ans = document.getElementById("ans");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   let history = [];
@@ -29,7 +30,7 @@
     if (!ex || !hint.classList.contains("compact") || !recent.length) return;
     const lbl = ex.querySelector(".lbl");
     const proto = ex.querySelector("a");
-    lbl.textContent = "recent";
+    lbl.textContent = "Recent";
     ex.replaceChildren(lbl, ...recent.map((q) => {
       const a = proto.cloneNode(false);
       a.href = hrefFor(q);
@@ -41,16 +42,16 @@
   if (input.value) remember(input.value.trim());
   showRecent();
 
-  // Animates the card from its old height to its new one so answers don't jump in.
+  // Animates the content from its old height to its new one so answers don't jump in.
   const swap = (update) => {
-    const from = form.offsetHeight;
+    const from = main.offsetHeight;
     update();
     if (reduce.matches) return;
-    const to = form.offsetHeight;
+    const to = main.offsetHeight;
     if (from !== to) {
-      form.style.overflow = "hidden";
-      form.animate([{ height: from + "px" }, { height: to + "px" }], { duration: RESIZE_MS, easing: "cubic-bezier(.2,.8,.2,1)" })
-        .finished.finally(() => { form.style.overflow = ""; });
+      main.style.overflow = "hidden";
+      main.animate([{ height: from + "px" }, { height: to + "px" }], { duration: RESIZE_MS, easing: "cubic-bezier(.2,.8,.2,1)" })
+        .finished.finally(() => { main.style.overflow = ""; });
     }
     ans.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: FADE_MS });
   };
@@ -80,7 +81,7 @@
     }
   });
 
-  // Example, recent, and "also" links are plain GETs; upgrade them to the partial fetch.
+  // Example, sample, recent, and "also" links are plain GETs; upgrade them to the partial fetch.
   form.addEventListener("click", (e) => {
     const a = e.target.closest("a[href^='/?q=']");
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;

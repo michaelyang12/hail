@@ -1,149 +1,184 @@
+/* Modeled on MTA signage: black sign bands with a white pinstripe, Helvetica, route bullets. */
 :root {
-  --bg: #d9d6cf;
-  --panel: #efece6;
-  --panel-highlight: rgba(255, 255, 255, .5);
-  --ink: #1b1b1a;
-  --mute: #8b887f;
-  --rule: #cdc9c0;
-  --screen: #161615;
-  --screen-ink: #ecebe6;
-  --screen-mute: #75736d;
-  --screen-rule: #34332f;
-  --accent: #ff5b14;
+  --bg: #ffffff;
+  --ink: #000000;
+  --mute: #6b6b6b;
+  --rule: #dcdcdc;
+  --field: #f2f2f2;
+  --sign: #000000;
+  --sign-ink: #ffffff;
+  /* MTA blue for links and trains arriving now; MTA yellow for notices. */
+  --accent: #0039a6;
+  --alert: #fccc0a;
+  --alert-bg: #fff8d9;
 
-  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
-  /* Route chips use signage type, like the bullets on MTA signs. */
-  --font-sign: Helvetica, Arial, sans-serif;
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
 
-  --fs-xs: 0.625rem;
-  --fs-sm: 0.6875rem;
-  --fs-md: 0.75rem;
-  --fs-base: 0.875rem;
+  --fs-sm: 0.8125rem;
+  --fs-md: 0.875rem;
+  --fs-base: 1rem;
   --fs-lg: 1.125rem;
-  --fs-time: 1.25rem;
-  --track-caps: .14em;
-  --track-name: .08em;
+  --fs-xl: 1.375rem;
+  --fs-time: 1.625rem;
 
   --space-xs: 0.25rem;
   --space-sm: 0.5rem;
   --space: 0.75rem;
-  --space-lg: 0.875rem;
-  --radius: 0.625rem;
-  --radius-lg: 1.125rem;
+  --space-lg: 1rem;
+  --space-xl: 1.5rem;
+  --radius: 0.5rem;
   --chip-h: 1.375rem;
+  --chip-h-lg: 2rem;
+  --pinstripe: 0.3125rem;
+  --column: 32rem;
+  --gutter-l: max(var(--space-lg), env(safe-area-inset-left));
+  --gutter-r: max(var(--space-lg), env(safe-area-inset-right));
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0e0e0d;
-    --panel: #1c1c1b;
-    --panel-highlight: rgba(255, 255, 255, .04);
-    --ink: #ecebe6;
-    --mute: #7d7a73;
-    --rule: #2d2d2b;
-    --screen: #050505;
+    --bg: #121212;
+    --ink: #ffffff;
+    --mute: #9a9a9a;
+    --rule: #2e2e2e;
+    --field: #1f1f1f;
+    --accent: #6a9cff;
+    --alert-bg: #2a2408;
     color-scheme: dark;
   }
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
-/* 16px on phones, growing to 22px on wide screens; all sizes below are rem. */
-html { font-size: clamp(16px, 0.55vw + 13.8px, 22px); }
+/* 16px on phones, growing to 19px on wide screens; all sizes below are rem. */
+html { font-size: clamp(16px, 0.35vw + 14.6px, 19px); }
 body {
   min-height: 100dvh;
   background: var(--bg);
   color: var(--ink);
-  font: var(--fs-base)/1.4 var(--font-mono);
-  padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
-    max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  font: var(--fs-base)/1.35 var(--font);
+  -webkit-font-smoothing: antialiased;
 }
+a { color: var(--accent); }
 
-/* Small uppercase labels: the brand, direction names, the grammar, chip-row labels. */
-.caps { font-size: var(--fs-sm); letter-spacing: var(--track-caps); text-transform: uppercase; }
-
-.device {
-  width: min(100%, 30rem);
-  margin: 8vh auto 0;
-  padding: var(--space-lg);
-  background: var(--panel);
-  border-radius: var(--radius-lg);
-  box-shadow: 0 1px 0 var(--panel-highlight) inset, 0 0.75rem 2rem -1.125rem rgba(0, 0, 0, .35);
+/* The header is a station sign: black band, white pinstripe just below its top edge. */
+.top {
+  background: var(--sign);
+  color: var(--sign-ink);
+  box-shadow: inset 0 var(--pinstripe) 0 var(--sign), inset 0 calc(var(--pinstripe) + 1px) 0 var(--sign-ink);
+  padding-top: max(calc(var(--pinstripe) + 1px), env(safe-area-inset-top));
 }
-.top { display: flex; align-items: center; justify-content: space-between; padding: 0 var(--space-xs) var(--space); }
-.brand { color: var(--ink); font-weight: 700; display: flex; align-items: center; gap: var(--space-sm); }
-.led { width: 0.4375rem; aspect-ratio: 1; border-radius: 50%; background: var(--accent); }
-.busy .led { animation: blink .5s steps(2) infinite; }
-@keyframes blink { 50% { opacity: .2; } }
-/* Padding gives a finger-sized target; the negative margin keeps the glyph flush with the card's edge. */
+/* The bar and main share a width and gutters, so the brand lines up with the content. */
+.bar, main { width: min(100%, var(--column)); margin: 0 auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space);
+  padding-bottom: var(--space);
+}
+.brand { font-size: var(--fs-xl); font-weight: 700; letter-spacing: -.01em; }
+/* Padding gives a finger-sized target; the negative margin keeps the glyph flush with the column. */
 .refresh {
-  margin: calc(-1 * var(--space-xs));
-  padding: var(--space-xs);
-  color: var(--mute);
-  font-size: var(--fs-lg);
+  margin: calc(-1 * var(--space-sm));
+  padding: var(--space-sm);
+  color: var(--sign-ink);
+  font-size: var(--fs-xl);
   line-height: 1;
   text-decoration: none;
 }
-.refresh:hover, .refresh:focus-visible { color: var(--ink); outline: none; }
+.refresh:hover, .refresh:focus-visible { opacity: .7; outline: none; }
 span.refresh { visibility: hidden; }
-.busy .refresh { color: var(--accent); animation: spin .8s linear infinite; }
+.busy .refresh { animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(1turn); } }
 
-.screen {
-  background: var(--screen);
-  color: var(--screen-ink);
-  border-radius: var(--radius);
-  padding: var(--space-lg) 1rem;
-}
-.prompt { display: flex; align-items: center; gap: var(--space); font-size: var(--fs-lg); }
-.prompt b { color: var(--accent); font-weight: 400; }
-.prompt input {
+main { padding-top: var(--space-lg); padding-bottom: max(var(--space-xl), env(safe-area-inset-bottom)); }
+
+.search { display: flex; gap: var(--space-sm); }
+.search input {
   flex: 1;
   min-width: 0;
-  background: transparent;
-  border: 0;
-  outline: none;
+  padding: var(--space) var(--space-lg);
+  background: var(--field);
+  border: 2px solid transparent;
+  border-radius: var(--radius);
   color: inherit;
-  caret-color: var(--accent);
   font: inherit;
-  padding: 0;
+  font-size: var(--fs-lg);
+  outline: none;
 }
-.prompt input::placeholder { color: var(--screen-mute); }
+.search input:focus { border-color: var(--ink); }
+.search input::placeholder { color: var(--mute); }
+.search button {
+  padding: 0 var(--space-lg);
+  background: var(--ink);
+  color: var(--bg);
+  border: 0;
+  border-radius: var(--radius);
+  font: 700 var(--fs-base) var(--font);
+  cursor: pointer;
+}
+.busy .search button { opacity: .5; cursor: progress; }
 
-.ans { margin-top: var(--space-lg); padding-top: var(--space); border-top: 1px dashed var(--screen-rule); transition: opacity .15s; }
+.ans { margin-top: var(--space-lg); transition: opacity .15s; }
 .ans:empty { display: none; }
 /* Delayed so cached answers, which return almost instantly, swap without a flicker. */
 .busy .ans { opacity: .35; transition-delay: .08s; }
-.stn { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space); text-transform: uppercase; letter-spacing: var(--track-name); }
+
+/* The station name sits on its own sign, bullet first, as on the platform. */
+.stn {
+  display: flex;
+  align-items: center;
+  gap: var(--space);
+  padding: var(--space) var(--space-lg);
+  background: var(--sign);
+  color: var(--sign-ink);
+  border-radius: var(--radius) var(--radius) 0 0;
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: 1.15;
+}
+.stn .chip { --chip-h: var(--chip-h-lg); flex: none; font-size: var(--fs-lg); }
 
 /* One grid for all rows: the label column takes what's left, and each time column
    is as wide as its widest time across every row, so times line up at any width. */
 .rows {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
-  column-gap: var(--space);
-  row-gap: var(--space-lg);
-  margin-top: var(--space-lg);
+  column-gap: var(--space-lg);
+  border: 1px solid var(--rule);
+  border-top: 0;
+  border-radius: 0 0 var(--radius) var(--radius);
 }
-.row { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline; }
-.label { min-width: 0; overflow-wrap: anywhere; color: var(--screen-mute); }
-.label .to { color: var(--screen-ink); }
-.label .arrow:first-child { margin-right: 0.5em; }
-.label .to + .arrow { margin-left: 0.5em; font-size: var(--fs-xs); }
-.label .where { display: block; margin-top: 0.125rem; letter-spacing: .06em; }
+.row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+  padding: var(--space-lg);
+}
+.row + .row { border-top: 1px solid var(--rule); }
+.label { min-width: 0; overflow-wrap: anywhere; font-weight: 700; }
+.label .arrow { color: var(--mute); }
+.label .arrow:first-child { margin-right: 0.4em; }
+.label .to + .arrow { margin-left: 0.4em; }
+.label .where { display: block; margin-top: 0.125rem; font-size: var(--fs-sm); font-weight: 400; color: var(--mute); }
 .t {
   justify-self: end;
   display: inline-flex;
   align-items: baseline;
-  gap: 0.375rem;
+  gap: 0.25rem;
   white-space: nowrap;
-  color: var(--screen-mute);
-  font-size: var(--fs-sm);
+  color: var(--mute);
+  font-size: var(--fs-md);
 }
-.t b { font-size: var(--fs-time); line-height: 1.1; font-weight: 400; font-variant-numeric: tabular-nums; letter-spacing: -.01em; color: var(--screen-ink); }
+.t b { font-size: var(--fs-time); line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
 .t.now b { color: var(--accent); }
 .t .chip { align-self: center; }
 /* Spans both time columns; capped in its own characters so it wraps rather than widening them. */
-.none { grid-column: 2 / -1; justify-self: end; max-width: 20ch; text-align: right; color: var(--screen-mute); font-size: var(--fs-md); }
+.none { grid-column: 2 / -1; justify-self: end; max-width: 22ch; text-align: right; color: var(--mute); font-size: var(--fs-md); }
+
+/* Messages are written lowercase; capitalize them for display. */
+.none::first-letter, .err::first-letter { text-transform: uppercase; }
 
 .chip {
   display: inline-grid;
@@ -153,7 +188,7 @@ span.refresh { visibility: hidden; }
   padding: 0 0.375rem;
   background: var(--c);
   color: var(--t, #fff);
-  font: 700 var(--fs-md) var(--font-sign);
+  font: 700 var(--fs-md) var(--font);
   letter-spacing: 0;
 }
 .chip.round { padding: 0; border-radius: 50%; }
@@ -161,28 +196,46 @@ span.refresh { visibility: hidden; }
 .chip.tag { border-radius: var(--space-xs); }
 .chip.diamond { --d: calc(var(--chip-h) * 1.18); min-width: var(--d); height: var(--d); padding: 0; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 
-.also, .stale { margin-top: var(--space-lg); font-size: var(--fs-md); color: var(--screen-mute); }
-.also a { color: var(--screen-ink); }
-.stale, .err { color: var(--accent); }
+.also { margin-top: var(--space); font-size: var(--fs-md); color: var(--mute); }
+/* Notices read like MTA service alerts: a yellow bar on a pale panel. */
+.stale, .err {
+  padding: var(--space) var(--space-lg);
+  background: var(--alert-bg);
+  border-left: var(--space-xs) solid var(--alert);
+  border-radius: var(--space-xs);
+  font-size: var(--fs-md);
+}
+.stale { margin-top: var(--space); }
 
-.hint { padding: var(--space) var(--space-xs) 0.125rem; font-size: var(--fs-sm); color: var(--mute); }
-.gram { display: flex; flex-wrap: wrap; gap: var(--space); }
-.gram .slot { color: var(--ink); font-weight: 700; }
-.gram .slot.opt { color: var(--mute); font-weight: 400; }
-.note { margin-top: var(--space-xs); }
-.ex { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.375rem; margin-top: var(--space); }
-.ex .lbl { margin-right: 0.125rem; }
-.ex a {
+.hint { margin-top: var(--space-xl); color: var(--mute); font-size: var(--fs-md); }
+.how p { margin: 0 0 var(--space); color: var(--ink); font-size: var(--fs-base); }
+/* The labeled example: each word of a real query with its role underneath. */
+.sample {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-lg);
+  padding: var(--space) var(--space-lg);
+  background: var(--field);
+  border-radius: var(--radius);
   color: var(--ink);
   text-decoration: none;
-  padding: 0.125rem var(--space-sm);
+}
+.sample span { display: flex; flex-direction: column; }
+.sample b { font-size: var(--fs-lg); }
+.sample small { font-size: var(--fs-sm); color: var(--mute); }
+.ex { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-sm); margin-top: var(--space-lg); }
+.ex .lbl { font-weight: 700; color: var(--ink); }
+.ex a {
+  padding: var(--space-xs) var(--space);
   border: 1px solid var(--rule);
   border-radius: 99em;
+  color: var(--ink);
+  text-decoration: none;
   white-space: nowrap;
 }
-.ex a:hover, .ex a:focus-visible { border-color: var(--ink); outline: none; }
-.hint.compact .gram, .hint.compact .note { display: none; }
-.hint.compact .ex { margin-top: 0; font-size: var(--fs-xs); }
+.sample:hover, .sample:focus-visible, .ex a:hover, .ex a:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.hint.compact .how { display: none; }
+.hint.compact .ex { margin-top: 0; }
 @media (prefers-reduced-motion: reduce) {
-  .busy .led, .busy .refresh { animation: none; }
+  .busy .refresh { animation: none; }
 }

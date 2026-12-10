@@ -18,7 +18,7 @@ test("html escapes interpolations but not nested html or raw", () => {
 });
 
 test("trains and buses render the same row markup", () => {
-  const row = /<div class="row"><div class="label caps">.*?<\/div>(<span class="t( now)?">.*?<\/span>)+<\/div>/;
+  const row = /<div class="row"><div class="label">.*?<\/div>(<span class="t( now)?">.*?<\/span>)+<\/div>/;
   expect(renderAnswer(subway)).toMatch(row);
   expect(renderAnswer(bus)).toMatch(row);
   expect(renderAnswer(subway)).toContain(`<span class="t"><b>1</b> min</span><span class="t"><b>10</b> min</span>`);
@@ -32,7 +32,7 @@ test("empty row spans the time columns", () => {
 });
 
 test("refresh link to the same query sits in the top bar, only with times to refresh", () => {
-  expect(renderPage("A 14 st", subway)).toMatch(/<div class="top caps">.*<a id="refresh" class="refresh" href="\/\?q=A%2014%20st"/);
+  expect(renderPage("A 14 st", subway)).toMatch(/<header class="top">.*<a id="refresh" class="refresh" href="\/\?q=A%2014%20st"/);
   expect(renderPage("K", { kind: "error", slot: "line", message: "x" })).toContain(`<span id="refresh" class="refresh" aria-hidden="true">↻</span>`);
   expect(renderPartial("A 14 st", subway).refresh).toContain(`href="/?q=A%2014%20st"`);
   expect(renderPartial("", null).refresh).toStartWith(`<span id="refresh"`);
@@ -44,7 +44,7 @@ test("no also links renders nothing, not a count", () => {
 
 test("stale data is flagged", () => {
   expect(renderAnswer(subway)).not.toContain("old");
-  expect(renderAnswer({ ...subway, ageSecs: 180 })).toContain("data 3m old");
+  expect(renderAnswer({ ...subway, ageSecs: 180 })).toContain("data is 3 min old");
 });
 
 test("user input is escaped", () => {
@@ -54,16 +54,18 @@ test("user input is escaped", () => {
   expect(page).not.toContain('"<b>"');
 });
 
-test("the grammar reads as plain labels, never highlighted", () => {
+test("the grammar is a labeled example query, never highlighted, that works as a link", () => {
   const page = renderPage("X 14", { kind: "error", slot: "line", message: 'line "X" not found' });
-  expect(page).toContain(`<span class="slot">line</span><span class="slot opt">direction</span><span class="slot">stop</span>`);
+  expect(page).toContain(
+    `<a class="sample" href="/?q=A%20downtown%2014%20st"><span><b>A</b><small>line</small></span><span><b>downtown</b><small>direction (optional)</small></span><span><b>14 st</b><small>stop</small></span></a>`,
+  );
 });
 
 test("empty page has placeholder, full hint, example links that work without JS", () => {
   const page = renderPage("", null);
-  expect(page).toContain('placeholder="A downtown 14th st"');
+  expect(page).toContain('placeholder="Line and stop"');
   expect(page).toContain(`id="hint" class="hint"`);
-  expect(page).toContain(`<a href="/?q=A%20downtown%2014%20st">A downtown 14 st</a>`);
+  expect(page).toContain(`<a href="/?q=L%20bedford">L bedford</a>`);
   expect(page).toContain(`<a href="/?q=M15%20south%20ferry">M15 south ferry</a>`);
 });
 
