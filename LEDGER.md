@@ -14,7 +14,7 @@ _Last updated: 2026-12-10_
 - Stale-data notice when the feed is more than 2 min old. Friendly error when the MTA feed is down (3s timeout).
 - Per-feed 20s in-memory cache, filled only on request.
 - A refresh link (↻) in the top bar re-runs the current query when there are times to refresh; it works without JS, and with JS it re-fetches in place and spins while loading.
-- Hint is one sentence ("type a train or bus line, then a stop") over a labeled example query (A / downtown / 14 st as line / direction (optional) / stop), plus tappable examples showing no direction, a borough, and a bus. All plain GET links.
+- Hint is one quiet format line (`line · direction (optional) · stop`) and tappable examples: the full form, then no direction, a borough, and a bus. All plain GET links.
 - Works without JS; with JS, submits and links use `?partial=1`, the old answer dims while loading, the card animates to its new height (off under reduced motion), and after an answer the examples are replaced by recent queries. Up/down-arrow history in localStorage (last 10).
 - The UI scales with the viewport (phone and desktop).
 - Structured JSON logs (pino) to stdout: one line per request and per upstream fetch, warnings for feed errors (with the real cause) and stale data, errors for crashes. Request ids come from Cloudflare's ray id. `LOG_LEVEL` controls verbosity; the Bus Time key is scrubbed.

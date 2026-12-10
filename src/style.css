@@ -166,13 +166,10 @@ span.refresh { visibility: hidden; }
 .stale, .err { color: var(--accent); }
 
 .hint { padding: var(--space) var(--space-xs) 0.125rem; font-size: var(--fs-sm); color: var(--mute); }
-/* The labeled example: each word of a real query with its role underneath. */
-.sample { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); margin-top: var(--space-sm); color: var(--ink); text-decoration: none; }
-.sample span { display: flex; flex-direction: column; }
-.sample b { font-size: var(--fs-base); }
-.sample small { font-size: var(--fs-xs); color: var(--mute); }
-.sample:hover b, .sample:focus-visible b { text-decoration: underline; }
-.sample:focus-visible { outline: none; }
+/* The query format, kept quiet: the examples below carry the weight. */
+.how { display: flex; flex-wrap: wrap; gap: 0 var(--space-sm); }
+.how span + span::before { content: "·"; margin-right: var(--space-sm); }
+.how i { font-style: normal; opacity: .7; }
 .ex { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.375rem; margin-top: var(--space); }
 .ex .lbl { margin-right: 0.125rem; }
 .ex a {

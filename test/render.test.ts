@@ -54,17 +54,16 @@ test("user input is escaped", () => {
   expect(page).not.toContain('"<b>"');
 });
 
-test("the grammar is a labeled example query, never highlighted, that works as a link", () => {
+test("the format reads as plain labels, never highlighted", () => {
   const page = renderPage("X 14", { kind: "error", slot: "line", message: 'line "X" not found' });
-  expect(page).toContain(`<a class="sample" href="/?q=A%20downtown%2014%20st"><span><b>A</b><small class="caps">line</small></span>`);
-  expect(page).toContain(`<span><b>downtown</b><small class="caps">direction (optional)</small></span>`);
+  expect(page).toContain(`<div class="how"><span>line</span><span>direction <i>(optional)</i></span><span>stop</span></div>`);
 });
 
 test("empty page has placeholder, full hint, example links that work without JS", () => {
   const page = renderPage("", null);
   expect(page).toContain('placeholder="A downtown 14th st"');
   expect(page).toContain(`id="hint" class="hint"`);
-  expect(page).toContain(`<a href="/?q=L%20bedford">L bedford</a>`);
+  expect(page).toContain(`<a href="/?q=A%20downtown%2014%20st">A downtown 14 st</a>`);
   expect(page).toContain(`<a href="/?q=M15%20south%20ferry">M15 south ferry</a>`);
 });
 

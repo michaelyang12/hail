@@ -49,18 +49,16 @@ function refresh(q: string, a: Answer | null): Html {
   return html`<a id="refresh" class="refresh" href="${queryHref(q)}" title="refresh" aria-label="refresh times">↻</a>`;
 }
 
-// The labeled example teaches the grammar; the others each show one more thing it
+// The first example is the full form; the others each show one more thing the grammar
 // accepts (no direction, a borough, a bus). All are plain links so they work without JS.
-const SAMPLE: [string, string][] = [["A", "line"], ["downtown", "direction (optional)"], ["14 st", "stop"]];
-const EXAMPLES = ["L bedford", "7 queens times sq", "M15 south ferry"];
+const EXAMPLES = ["A downtown 14 st", "L bedford", "7 queens times sq", "M15 south ferry"];
 
 function hint(a: Answer | null): Html {
-  const sample = SAMPLE.map(([w]) => w).join(" ");
-  // With an answer showing, the explanation steps back; client.js swaps the examples for recent queries.
+  // With an answer showing, the format steps back; client.js swaps the examples for recent queries.
   const compact = a !== null && a.kind !== "error";
-  return html`<div id="hint" class="hint${compact ? " compact" : ""}"><div class="how"><div class="note">type a train or bus line, then a stop</div><a class="sample" href="${queryHref(sample)}">${SAMPLE.map(
-    ([w, role]) => html`<span><b>${w}</b><small class="caps">${role}</small></span>`,
-  )}</a></div><div class="ex"><span class="lbl caps">try</span>${EXAMPLES.map((q) => html`<a href="${queryHref(q)}">${q}</a>`)}</div></div>`;
+  return html`<div id="hint" class="hint${compact ? " compact" : ""}"><div class="how"><span>line</span><span>direction <i>(optional)</i></span><span>stop</span></div><div class="ex"><span class="lbl caps">try</span>${EXAMPLES.map(
+    (q) => html`<a href="${queryHref(q)}">${q}</a>`,
+  )}</div></div>`;
 }
 
 // What client.js receives for a ?partial=1 request.
